@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notices - GEU News Board</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header: clicking the title always returns to the news home page -->
+    <header>
+        <a href="index.html">Graphic Era University - News and Notice Board</a>
+    </header>
+
+    <!-- Navigation: same links on every page -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="notices.html">Notices</a>
+        <a href="events.html">Events</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="archive.html">Archive</a>
+    </nav>
+
+    <div class="content">
+        <main>
+            <h2>Notices</h2>
+            <div class="urgent">
+                <h3>URGENT NOTICE</h3>
+                <p>Winter semester exams start on 5 January 2027. Collect your admit card from the Examination Cell by 30 December 2026.</p>
+                <p class="meta">Published: 19 December 2026 | Department: Examination Cell</p>
+            </div>
+
+            <h3>Filter Notices</h3>
+            <select id="category" onchange="filterNotices()">
+                <option value="All">All</option>
+                <option value="Academic">Academic</option>
+                <option value="Administrative">Administrative</option>
+                <option value="Exam">Exam</option>
+            </select>
+            <p id="count"></p>
+
+            <article class="notice" data-category="Exam">
+                <h3>Admit Card Collection</h3>
+                <p class="meta">Published on: 19 Dec 2026 | Category: <span class="tag">Exam</span> | Department: Examination Cell</p>
+                <p>Admit cards must be collected before 30 December 2026.</p>
+            </article>
+            <article class="notice" data-category="Academic">
+                <h3>Project Submission Deadline</h3>
+                <p class="meta">Published on: 17 Dec 2026 | Category: <span class="tag">Academic</span> | Department: Computer Science Department</p>
+                <p>Final year project reports are due on 28 December 2026.</p>
+            </article>
+            <article class="notice" data-category="Administrative">
+                <h3>Fee Payment Reminder</h3>
+                <p class="meta">Published on: 14 Dec 2026 | Category: <span class="tag">Administrative</span> | Department: Accounts Office</p>
+                <p>Pay the semester fee before 31 December 2026 to avoid a fine.</p>
+            </article>
+            <article class="notice" data-category="Academic">
+                <h3>Elective Subject Change</h3>
+                <p class="meta">Published on: 11 Dec 2026 | Category: <span class="tag">Academic</span> | Department: Academic Section</p>
+                <p>Elective changes are allowed until 24 December 2026.</p>
+            </article>
+            <article class="notice" data-category="Administrative">
+                <h3>Winter Break Hostel Rules</h3>
+                <p class="meta">Published on: 9 Dec 2026 | Category: <span class="tag">Administrative</span> | Department: Hostel Office</p>
+                <p>Students staying in the hostel must register their names.</p>
+            </article>
+
+            <h3>Ask a Question About a Notice</h3>
+            <form onsubmit="return checkForm()">
+                <label>Your Name</label>
+                <input type="text" id="name">
+
+                <label>Your Email</label>
+                <input type="text" id="email">
+
+                <label>Which notice is your question about?</label>
+                <select id="which">
+                    <option>Admit Card Collection</option>
+                    <option>Project Submission Deadline</option>
+                    <option>Fee Payment Reminder</option>
+                    <option>Elective Subject Change</option>
+                    <option>Winter Break Hostel Rules</option>
+                </select>
+
+                <label>Your Question</label>
+                <textarea id="question" rows="4"></textarea>
+
+                <p id="error"></p>
+                <button type="submit">Submit Question</button>
+            </form>
+
+        </main>
+        <aside>
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="notices.html">Latest Notices</a></li>
+                <li><a href="events.html">Upcoming Events</a></li>
+                <li><a href="archive.html">Older News</a></li>
+            </ul>
+
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Graphic Era University, Dehradun</p>
+        <p>Notice Board Office: Admin Block, Ground Floor | Open Mon-Sat, 9 AM - 5 PM</p>
+        <p><a href="index.html">Back to News Home</a></p>
+    </footer>
+
+</div>
+</body>
+</html>
